@@ -1,0 +1,9 @@
+[Unit]
+Description=Wazuh CSOC MONTHLY PDF report with Inactive page (saved in the folder set by output_dir)
+After=network-online.target wazuh-manager.service wazuh-indexer.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/wazuh-report
+ExecStart=/opt/wazuh-report/venv/bin/python wazuh_report.py -c /etc/wazuh-report/config.yaml report --period monthly --wait 900

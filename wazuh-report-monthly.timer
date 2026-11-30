@@ -1,0 +1,7 @@
+[Unit]
+Description=Monthly CSOC report - 1st of every month 08:00 (catches up after boot)
+[Timer]
+OnCalendar=*-*-01 08:00:00
+Persistent=true
+[Install]
+WantedBy=timers.target

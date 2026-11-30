@@ -1,0 +1,10 @@
+[Unit]
+Description=Wazuh CSOC WEEKLY PDF report (saved in the folder set by output_dir in config.yaml)
+After=network-online.target wazuh-manager.service wazuh-indexer.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/wazuh-report
+# --wait 900 : after a reboot Wazuh may still be starting; retry up to 15 minutes
+ExecStart=/opt/wazuh-report/venv/bin/python wazuh_report.py -c /etc/wazuh-report/config.yaml report --period weekly --wait 900

@@ -1,0 +1,12 @@
+[Unit]
+Description=SSH tunnel Dashboard -> Wazuh Manager API (55000)
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=wazuhrep
+Environment=HOME=/opt/wazuh-report
+ExecStart=/usr/bin/ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=accept-new -i /opt/wazuh-report/.ssh/id_ed25519 -L 127.0.0.1:55000:127.0.0.1:55000 SSHUSER@MANAGER_IP
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target

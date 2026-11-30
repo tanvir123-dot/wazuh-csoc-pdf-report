@@ -1,0 +1,36 @@
+# Config for: report tool installed on the WAZUH DASHBOARD server.
+# Save as /etc/wazuh-report/config.yaml  (change only the lines marked <== )
+manager:
+  url: https://MANAGER_IP:55000        # <== Wazuh Manager server IP
+  user: wazuh-wui                      # <== Manager API user
+  password: "CHANGE_ME"                # <== Manager API password
+  verify_tls: false
+indexer:
+  url: https://INDEXER_IP:9200         # <== Wazuh Indexer server IP
+  user: admin                          # <== Indexer user
+  password: "CHANGE_ME"                # <== Indexer password
+  verify_tls: false
+  index_pattern: "wazuh-alerts-*"
+
+severity:                              # [from, to)  rule.level ranges -> table columns
+  low: [0, 7]
+  medium: [7, 9]
+  high: [9, 12]
+  critical: [12, 16]
+
+monitoring_area: group                 # group = Wazuh agent group | os = OS platform
+
+report:
+  output_dir: "/home/Downloads"         # PDFs are saved here
+  title: "CSOC STATE"
+  organization: "Your Organization"    # <== printed in the PDF footer
+  weekly_days: 7
+  monthly_mode: previous_calendar_month   # monthly report = previous calendar month (1st-last day); or: rolling
+  monthly_days: 30                        # only used when monthly_mode: rolling
+  top_n: 10
+
+inactive:                              # extra page: "INACTIVE LAST 30 DAYS"
+  enabled: true
+  days: 30                             # agent not seen for more than this many days
+  include_never_connected: false       # true = also list agents that never connected
+  show_last_seen: false                # true = add a "Last Seen" column
